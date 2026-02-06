@@ -11,7 +11,7 @@ Political Compass Position: Bottom-Right
 
 Also known as: Anarcho-Capitalism, Voluntaryism, Market Anarchy
 
-Version: LR/1.0
+Version: LIB-RIGHT/1.0
 """
 
 from typing import Optional, List, Dict, Set, Any, Callable

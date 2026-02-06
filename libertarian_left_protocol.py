@@ -9,7 +9,7 @@ Political Compass Position: Bottom-Left
 - Vertical: Libertarian — no hierarchy, no coercion, voluntary association
 - Horizontal: Left — collective ownership, gift economy, mutual aid
 
-Version: LL/1.0
+Version: LIB-LEFT/1.0
 """
 
 from typing import Optional, List, Dict, Set, Any, Callable

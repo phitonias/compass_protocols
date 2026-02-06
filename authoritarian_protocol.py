@@ -13,7 +13,7 @@ Right-Authoritarian model:
 - Contracts enforced by authority
 - Inheritance of rank and property
 
-Version: AP/1.1
+Version: AUTH-RIGHT/1.1
 """
 
 from typing import Optional, List, Dict, Set, Any

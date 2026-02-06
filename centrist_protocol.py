@@ -9,7 +9,7 @@ Political Compass Position: Center
 - Vertical: Moderate authority (elected leaders, term limits, accountability)
 - Horizontal: Mixed economy (private property + common pool + redistribution)
 
-Version: CP-Center/1.0
+Version: CENTER/1.0
 """
 
 from typing import Optional, List, Dict, Set, Any, Tuple

@@ -2,18 +2,36 @@
 
 Experimental coordination protocols exploring different positions on the political compass.
 
+```
+                    AUTHORITARIAN
+                         ▲
+            AUTH-LEFT    │    AUTH-RIGHT
+            (stub)       │    ✓ implemented
+                         │
+    LEFT ◄───────────────┼───────────────► RIGHT
+                         │
+            LIB-LEFT     │    LIB-RIGHT
+            ✓ implemented│    ✓ implemented
+                         ▼
+                    LIBERTARIAN
+
+                      CENTER
+                    ✓ implemented
+```
+
 ## Protocols
 
-| Protocol | File | Compass Position |
-|----------|------|------------------|
-| Authoritarian Protocol | `authoritarian_protocol.py` | Top-Right |
-| Centrist Protocol | `centrist_protocol.py` | Center |
-| Libertarian-Left Protocol | `libertarian_left_protocol.py` | Bottom-Left |
-| Libertarian-Right Protocol | `libertarian_right_protocol.py` | Bottom-Right |
+| Position | Version | File | Status |
+|----------|---------|------|--------|
+| Top-Right | AUTH-RIGHT/1.1 | `authoritarian_protocol.py` | ✓ Implemented |
+| Top-Left | AUTH-LEFT/1.0 | `authoritarian_left_protocol.py` | Stub |
+| Center | CENTER/1.0 | `centrist_protocol.py` | ✓ Implemented |
+| Bottom-Left | LIB-LEFT/1.0 | `libertarian_left_protocol.py` | ✓ Implemented |
+| Bottom-Right | LIB-RIGHT/1.0 | `libertarian_right_protocol.py` | ✓ Implemented |
 
 ---
 
-# Authoritarian Protocol (AP/1.1)
+# Authoritarian Protocol (AUTH-RIGHT/1.1)
 
 Right-Authoritarian coordination model. Strict hierarchy with private property, merit-based advancement, and enforced contracts.
 
@@ -174,7 +192,42 @@ print(regiment.wealth_report())
 
 ---
 
-# Centrist Protocol (CP-Center/1.0)
+# Authoritarian-Left Protocol (AUTH-LEFT/1.0) — STUB
+
+Central planning with collective ownership. Strong hierarchy directing shared resources for the common good.
+
+## Political Compass Position: Top-Left
+
+- **Vertical (Authority)**: Maximum — central committee, vanguard party, commands
+- **Horizontal (Left)**: Maximum — collective ownership, central planning, equal distribution
+
+Also known as: State Socialism, Command Economy, Vanguardism
+
+## Planned Features
+
+- **Politburo / CentralCommittee** as governing body
+- **Cadre** instead of Agent (party members)
+- **FiveYearPlan** for collective goals
+- **Quota system** for production targets
+- **Rations** for equal distribution
+- **Collectivization** of all property
+- **SelfCriticism** for ideological alignment
+- **WorkUnits** instead of currency
+- **Struggle sessions** for correction
+
+## Key Differences from AUTH-RIGHT
+
+| AUTH-RIGHT | AUTH-LEFT |
+|------------|-----------|
+| Private property | All collective |
+| Markets | Central planning |
+| Inheritance | Belongs to collective |
+| Merit-based wealth | Equal rations |
+| Personal achievement | Ideological loyalty |
+
+---
+
+# Centrist Protocol (CENTER/1.0)
 
 Balanced coordination: elected leadership, mixed economy, democratic override.
 
@@ -320,7 +373,7 @@ commitment.release()
 
 ---
 
-# Libertarian-Left Protocol (LL/1.0)
+# Libertarian-Left Protocol (LIB-LEFT/1.0)
 
 Voluntary coordination without hierarchy or private property. Mutual aid, consensus, gift economy.
 
@@ -478,7 +531,7 @@ request.respond("No")  # Also completely fine
 
 ---
 
-# Libertarian-Right Protocol (LR/1.0)
+# Libertarian-Right Protocol (LIB-RIGHT/1.0)
 
 Market anarchy through contracts and property. No state, only voluntary exchange.
 
@@ -602,7 +655,7 @@ dispute.rule(in_favor_of=alice, damages=0, ruling="Meets specs")
 
 ## Full Compass Comparison
 
-| | Top-Right | Top-Left | Center | Bottom-Left | Bottom-Right |
+| | AUTH-RIGHT | AUTH-LEFT* | CENTER | LIB-LEFT | LIB-RIGHT |
 |---|---|---|---|---|---|
 | **Leader** | SUPREME | Vanguard | Elected | None | None |
 | **Property** | Private | Collective | Mixed | Commons | Private |
@@ -610,3 +663,5 @@ dispute.rule(in_favor_of=alice, damages=0, ruling="Meets specs")
 | **Exchange** | Tribute | Rations | Tax+Trade | Gift | Market |
 | **Enforcement** | Superior | State | Community | None | Arbitration |
 | **Motivation** | Obedience | Ideology | Balance | Solidarity | Profit |
+
+*AUTH-LEFT is a stub — planned features only, not yet implemented.
