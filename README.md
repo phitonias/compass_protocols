@@ -9,6 +9,7 @@ Experimental coordination protocols exploring different positions on the politic
 | Authoritarian Protocol | `authoritarian_protocol.py` | Top-Right |
 | Centrist Protocol | `centrist_protocol.py` | Center |
 | Libertarian-Left Protocol | `libertarian_left_protocol.py` | Bottom-Left |
+| Libertarian-Right Protocol | `libertarian_right_protocol.py` | Bottom-Right |
 
 ---
 
@@ -474,3 +475,138 @@ request.respond("No")  # Also completely fine
 | Leadership | Permanent | Term-limited | None |
 | Joining | Enlisted | Membership | Free association |
 | Leaving | Discharged | Process | Anytime, no drama |
+
+---
+
+# Libertarian-Right Protocol (LR/1.0)
+
+Market anarchy through contracts and property. No state, only voluntary exchange.
+
+## Political Compass Position: Bottom-Right
+
+- **Vertical (Libertarian)**: Maximum — no state, no coercion, self-sovereignty
+- **Horizontal (Right)**: Maximum — absolute private property, free markets, profit motive
+
+Also known as: Anarcho-Capitalism, Voluntaryism
+
+## Core Principles
+
+1. **Self-sovereignty** — You own yourself absolutely
+2. **Absolute property** — Created through labor, freely traded
+3. **Voluntary contracts** — The ONLY source of obligation
+4. **No state** — No taxes, regulations, or central authority
+5. **Private arbitration** — Disputes resolved by chosen arbitrator
+6. **Reputation markets** — Trust earned through performance
+7. **Non-Aggression Principle** — Only rule: don't initiate force
+8. **Profit motive** — Value creation drives everything
+
+## Language Differences
+
+| Left-Libertarian | Right-Libertarian |
+|------------------|-------------------|
+| Being | Sovereign |
+| Collective | Venture (profit-seeking) |
+| Need | Buy order |
+| Offer (free) | Service listing (priced) |
+| Gift | Sale |
+| Appreciation | Payment + Review |
+| Consensus | Contract |
+| Commons | Private property |
+
+## Property & Contracts
+
+```python
+# Create property through labor
+software = alice.create_property("App", AssetClass.INTELLECTUAL, value=5000)
+
+# Sell it (via contract)
+contract = alice.sell_property(software, bob, price=6000)
+alice.sign_contract(contract)
+bob.sign_contract(contract)
+alice.execute_sale(contract)
+
+# Property transferred, payment made
+```
+
+## Services & Markets
+
+```python
+# Offer services at a price
+bob.offer_service("Security Consulting", price=100)
+
+# Hire via contract
+contract = diana.hire(bob, "Security Consulting", hours=10)
+bob.sign_contract(contract)
+diana.sign_contract(contract)
+contract.activate()
+
+# Pay for services
+diana.pay(bob, 1000, "Security consulting")
+contract.fulfill()
+```
+
+## Reputation (Market Trust)
+
+```python
+# Reputation earned through contract fulfillment
+alice.reputation.contracts_fulfilled += 1
+alice.reputation.score  # -> 0-100 based on performance
+
+# Leave reviews
+diana.review(bob, score=4.5, comment="Excellent work")
+```
+
+## Ventures (Profit-Seeking Associations)
+
+```python
+# Create a business
+venture = Venture(name="SecureTech", founder=bob, initial_capital=2000)
+
+# Sell equity
+stake = venture.issue_stake(alice, percentage=0.3, price=3000)
+
+# Distribute profits proportionally
+venture.distribute_profits(1000)
+# Bob gets $700, Alice gets $300
+```
+
+## Disputes (Private Arbitration)
+
+```python
+# File dispute with chosen arbitrator
+dispute = charlie.file_dispute(
+    against=alice,
+    contract=sale_contract,
+    claim="Product defective",
+    amount=2000,
+    arbitrator=bob  # Both parties agree to Bob
+)
+
+# Arbitrator rules
+dispute.rule(in_favor_of=alice, damages=0, ruling="Meets specs")
+```
+
+## Comparison: Bottom-Left vs Bottom-Right
+
+| Aspect | Libertarian-Left | Libertarian-Right |
+|--------|------------------|-------------------|
+| Property | Commons only | Absolute private |
+| Exchange | Gift economy | Market exchange |
+| Obligation | None (voluntary) | Contract only |
+| Trust | Appreciation | Reputation score |
+| Association | Collective | Venture (equity) |
+| Disputes | — | Private arbitration |
+| Incentive | Mutual aid | Profit motive |
+| Pricing | — | Supply/demand |
+| Accumulation | Discouraged | Celebrated |
+
+## Full Compass Comparison
+
+| | Top-Right | Top-Left | Center | Bottom-Left | Bottom-Right |
+|---|---|---|---|---|---|
+| **Leader** | SUPREME | Vanguard | Elected | None | None |
+| **Property** | Private | Collective | Mixed | Commons | Private |
+| **Obligation** | Commands | Quotas | Contracts | None | Contracts |
+| **Exchange** | Tribute | Rations | Tax+Trade | Gift | Market |
+| **Enforcement** | Superior | State | Community | None | Arbitration |
+| **Motivation** | Obedience | Ideology | Balance | Solidarity | Profit |
