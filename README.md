@@ -8,6 +8,7 @@ Experimental coordination protocols exploring different positions on the politic
 |----------|------|------------------|
 | Authoritarian Protocol | `authoritarian_protocol.py` | Top-Right |
 | Centrist Protocol | `centrist_protocol.py` | Center |
+| Libertarian-Left Protocol | `libertarian_left_protocol.py` | Bottom-Left |
 
 ---
 
@@ -315,3 +316,161 @@ commitment.release()
 | Commitments | Binding | Mandatory | Renegotiable |
 | Penalties | Trust-based | Escalating to expulsion | Reputation-based |
 | Override | None | None | Democratic vote |
+
+---
+
+# Libertarian-Left Protocol (LL/1.0)
+
+Voluntary coordination without hierarchy or private property. Mutual aid, consensus, gift economy.
+
+## Political Compass Position: Bottom-Left
+
+- **Vertical (Libertarian)**: Maximum — no hierarchy, no coercion, voluntary everything
+- **Horizontal (Left)**: Maximum — collective ownership, gift economy, no private property
+
+## Core Principles
+
+1. **No hierarchy** — No leaders, ranks, roles, or commands
+2. **Voluntary association** — Join/leave freely, no obligations
+3. **Mutual aid** — Help based on need, not exchange
+4. **Consensus** — Decisions require everyone's consent
+5. **Gift economy** — Share freely, no tracking of "fair share"
+6. **Collective ownership** — Resources belong to the commons
+7. **Autonomy** — Each being decides for themselves
+8. **No penalties** — Changing your mind is always okay
+
+## Language Matters
+
+| Authoritarian Term | Libertarian-Left Term |
+|--------------------|----------------------|
+| Agent | Being |
+| Organization | Collective |
+| Command/Directive | Request (can refuse) |
+| Commitment | Intention (can change) |
+| Contract | — (doesn't exist) |
+| Property | Shared Resource |
+| Rank | — (doesn't exist) |
+| Penalty | — (doesn't exist) |
+| Ledger | Memory |
+
+## No Hierarchy
+
+```python
+# No ranks, just beings with abilities
+river = Being(name="River", abilities=["gardening", "cooking"])
+sage = Being(name="Sage", abilities=["teaching", "writing"])
+
+# No one commands anyone
+# This concept doesn't exist in LL protocol
+```
+
+## Mutual Aid (Not Exchange)
+
+```python
+# Express a need (not a demand)
+need = moss.express_need(
+    description="Need help moving",
+    urgency=NeedUrgency.SOON
+)
+
+# Others freely offer (no obligation)
+offer = sky.offer_help("Can bring truck", for_need=need)
+
+# Offer can be withdrawn anytime
+offer.withdraw()  # No penalty
+
+# Need met through voluntary help
+need.mark_met(by=[sky, river])
+```
+
+## Gift Economy
+
+```python
+# Give freely - no strings attached
+gift = sky.give(
+    to=moss,
+    description="Built you a bookshelf",
+    value_estimate=100  # Just for info, not tracked
+)
+
+# Appreciation is the only "currency"
+moss.appreciate(sky, "Your help meant so much")
+```
+
+## Collective Resources
+
+```python
+# Resources belong to the commons
+coop.add_shared_resource("Garden", "Community space")
+coop.add_shared_resource("Tool Library", "Shared tools")
+
+# Take what you need
+coop.common_store.take_what_needed(amount=50, reason="Seeds")
+
+# Contribute what you can
+coop.common_store.contribute(amount=100, description="From harvest")
+```
+
+## Consensus (Not Voting)
+
+```python
+proposal = fern.propose(
+    description="Start a skill-share calendar",
+    rationale="Learn from each other"
+)
+
+# Not votes - consent or concerns
+river.consent(proposal)
+sage.raise_concern(proposal, "Scheduling conflicts?")
+moss.consent(proposal)
+
+# Address concerns with amendments
+proposal.amend("We'll figure out conflicts together")
+sage.consent(proposal)  # Concern resolved
+
+# Consensus = everyone consents, no blocks
+state = coop.check_proposal_consensus(proposal)
+# -> ProposalState.CONSENSUS_REACHED
+```
+
+## Intentions (Not Commitments)
+
+```python
+# State what you plan to do (voluntary)
+intention = sage.state_intention("Start a reading group")
+
+# Can change anytime - no penalty
+intention.update("Make it biweekly instead")
+intention.withdraw()  # Also fine
+```
+
+## Requests (Not Commands)
+
+```python
+# Ask, don't tell
+request = river.request(
+    of=sage,
+    description="Could you teach me seed saving?"
+)
+
+# Any response is valid
+request.respond("Yes!")
+request.respond("Not right now")
+request.respond("No")  # Also completely fine
+```
+
+## Comparison: All Protocols
+
+| Aspect | Authoritarian | Centrist | Libertarian-Left |
+|--------|---------------|----------|------------------|
+| Hierarchy | SUPREME → OPERATIVE | Elected coordinator | None |
+| Decisions | Commands | Proposals + override | Consensus only |
+| Refusal | Not allowed | With justification | Always allowed |
+| Property | Private | Private + Common | Commons only |
+| Exchange | Contracts | Contracts | Gift economy |
+| Tracking | Tribute owed | Progressive tax | Appreciation only |
+| Penalties | Seizure, expulsion | Reputation | None |
+| Obligations | Mandatory | Renegotiable | Voluntary intentions |
+| Leadership | Permanent | Term-limited | None |
+| Joining | Enlisted | Membership | Free association |
+| Leaving | Discharged | Process | Anytime, no drama |
